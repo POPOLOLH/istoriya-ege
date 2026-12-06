@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>История: путь к ЕГЭ — интерактивный квест</title>
+<style>
+:root{--bg:#101827;--panel:#19263a;--panel2:#22334b;--gold:#e8bd68;--ink:#f4f0e8;--muted:#b7c2d0;--green:#80c7a0;--red:#e58b83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263a55 0,#101827 58%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18}
+.logo{font-weight:800;letter-spacing:.04em}.logo span{color:var(--gold)}.tag{color:var(--muted);font-size:13px}
+main{max-width:1120px;margin:34px auto;padding:0 20px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;margin:12px 0 18px}.gold{color:var(--gold)}p{color:var(--muted)}
+.hero-art{min-height:270px;border-radius:22px;background:linear-gradient(145deg,#344d67aa,#111c2cbb),url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1200&q=85') center/cover;display:flex;align-items:end;padding:22px;box-shadow:0 18px 55px #0005}
+.hero-art div{background:#101827c9;padding:14px 17px;border-radius:13px;max-width:290px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:36px 0 16px}.section-title h2{margin:0;font-size:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.period{background:linear-gradient(160deg,#22334b,#172337);border:1px solid #ffffff17;border-radius:18px;overflow:hidden;cursor:pointer;transition:.2s}
+.period:hover{transform:translateY(-4px);border-color:#e8bd6877}.period img{width:100%;height:145px;object-fit:cover;display:block;filter:saturate(.8)}
+.period-content{padding:17px}.period small{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.period h3{margin:6px 0;font-size:20px}.period p{font-size:14px;margin:0 0 12px}.meta{font-size:12px;color:#91a2b7}
+button{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;transition:.15s}
+.primary{background:var(--gold);color:#182234}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ghost{background:#ffffff12;color:var(--ink);border:1px solid #ffffff25}.ghost:hover{background:#ffffff20}
+#game{display:none}.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.progress{height:7px;background:#ffffff16;border-radius:9px;overflow:hidden;margin:12px 0 22px}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:.25s}
+.scene{display:grid;grid-template-columns:1fr .9fr;gap:22px;background:#19263a;border:1px solid #ffffff18;border-radius:22px;padding:22px}
+.scene img{width:100%;height:100%;min-height:260px;max-height:390px;object-fit:cover;border-radius:15px}
+.kicker{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h2{line-height:1.2}.choices{display:grid;gap:10px;margin-top:20px}.choice{text-align:left;background:#263952;color:var(--ink);border:1px solid #ffffff20;padding:14px 16px}.choice:hover{border-color:var(--gold);background:#304764}.choice b{color:var(--gold);margin-right:8px}
+.feedback{margin-top:16px;padding:14px;border-radius:12px;background:#ffffff0d;color:var(--muted);display:none}.feedback.good{border-left:3px solid var(--green)}.feedback.bad{border-left:3px solid var(--red)}
+.intro,.ending{background:#19263a;border:1px solid #ffffff18;border-radius:22px;padding:26px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.fact{background:#ffffff0b;border-radius:13px;padding:14px}.fact strong{display:block;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.end-history{background:#ffffff09;border-radius:15px;padding:18px;margin:18px 0}.end-history h3{color:var(--gold)}.end-history li{margin:8px 0;color:var(--muted)}
+footer{text-align:center;color:#718197;padding:38px 15px;font-size:13px}
+@media(max-width:800px){.hero,.scene{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.hero-art{min-height:210px}.scene img{min-height:190px;max-height:240px}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}header{align-items:flex-start;gap:8px;flex-direction:column}.intro-grid{grid-template-columns:1fr}.game-top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="logo">ИСТОРИЯ<span> / КВЕСТ</span></div><div class="tag">Интерактивная подготовка к ЕГЭ · Россия</div></header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div><div class="kicker">Учись через решения</div><h1>Пройди историю.<br><span class="gold">Измени ход событий.</span></h1>
+   <p>Стань участником ключевых событий российской истории. Выбирай действия, проверяй знания и возвращайся к развилкам, чтобы найти верный путь.</p>
+   <button class="primary" onclick="document.getElementById('periods').scrollIntoView({behavior:'smooth'})">Выбрать эпоху →</button>
+  </div>
+  <div class="hero-art"><div><b>Твоя миссия — понять эпоху</b><br><span class="tag">Решения · исторические факты · мини-справочник</span></div></div>
+ </div>
+ <div class="section-title" id="periods"><h2>Выбери исторический период</h2><span class="tag">3 сценария · демоверсия</span></div>
+ <div class="grid" id="periodGrid"></div>
+</section>
+<section id="game">
+ <div class="game-top"><button class="ghost" onclick="goHome()">← К эпохам</button><div class="tag" id="gameLabel"></div></div>
+ <div class="progress"><span id="progressBar"></span></div>
+ <div id="intro" class="intro"></div>
+ <div id="sceneWrap" style="display:none"></div>
+ <div id="ending" style="display:none"></div>
+</section>
+</main>
+<footer>Учебный проект. Сценарии упрощают сложные события; сверяй даты и формулировки с учебником и актуальным кодификатором ФИПИ.</footer>
+<script>
+const periods=[
+{ id:'rus', title:'Древняя Русь', era:'IX–XII века', desc:'Первые князья, объединение земель и принятие христианства.', img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80', role:'Ты — советник князя Владимира', date:'988 год', place:'Киев, княжеский двор', goal:'Помочь князю укрепить государство и выбрать веру для Руси.', history:'В конце X века князь Владимир Святославич провёл крещение Руси. В 988 году христианство византийского обряда стало государственной религией. Это укрепило связи с Византией, способствовало развитию письменности, архитектуры и культуры. До этого на Руси существовали языческие верования. Важными событиями эпохи также были призвание варягов (традиционная дата — 862 год), деятельность Олега, Игоря, Ольги и Святослава, а позднее — правление Ярослава Мудрого.', facts:['862 — традиционная дата призвания варягов','882 — объединение Киева и Новгорода князем Олегом','988 — Крещение Руси','1019–1054 — княжение Ярослава Мудрого'], steps:[
+{q:'Князь хочет укрепить международные связи. Какой вариант религии исторически связан с дальнейшим сближением Руси с Византией?',img:'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80',opts:['Принять христианство византийского обряда','Ввести культ римских императоров','Запретить все религиозные обряды'],a:0,why:'Верно: выбор христианства византийского обряда укрепил связи Руси с Византией.'},
+{q:'После принятия христианства что поможет распространению новой веры и культуры?',img:'https://images.unsplash.com/photo-1548625361-ec8539f6a4b4?auto=format&fit=crop&w=1000&q=80',opts:['Отказаться от строительства храмов','Развивать церковную организацию, книжность и строительство храмов','Перенести столицу в Рим'],a:1,why:'Верно: церковная организация, храмы и книжная культура стали важными каналами распространения христианства.'},
+{q:'Какое последствие Крещения Руси наиболее точно отражает его историческое значение?',img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',opts:['Немедленное исчезновение княжеской власти','Установление республиканского правления','Усиление культурных и дипломатических связей с христианскими странами'],a:2,why:'Верно: крещение способствовало интеграции Руси в христианский культурный мир.'}
+]},
+{ id:'petr',title:'Эпоха Петра I',era:'Конец XVII — первая четверть XVIII века',desc:'Реформы, Северная война и превращение России в империю.',img:'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80',role:'Ты — молодой чиновник в окружении Петра I',date:'1703 год',place:'Берега Невы, строящийся Санкт-Петербург',goal:'Помочь государству провести реформы и добиться выхода к Балтийскому морю.',history:'Пётр I провёл масштабные преобразования армии, государственного управления, экономики, образования и быта. Северная война со Швецией продолжалась в 1700–1721 годах и завершилась Ништадтским миром. Россия получила выход к Балтийскому морю. В 1703 году был основан Санкт-Петербург, в 1711 году учреждён Сенат, в 1721 году Россия провозглашена империей. Реформы ускорили модернизацию, но сопровождались ростом налогов и повинностей.',facts:['1700–1721 — Северная война','1703 — основание Санкт-Петербурга','1711 — учреждение Сената','1721 — провозглашение России империей'],steps:[
+{q:'Началась Северная война. Что является одной из главных целей России в конфликте со Швецией?',img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',opts:['Получить выход к Балтийскому морю','Завоевать Индию','Перенести столицу в Париж'],a:0,why:'Верно: борьба за выход к Балтийскому морю была важнейшей целью России.'},
+{q:'Для подготовки специалистов и развития государства какой шаг соответствует реформаторскому курсу Петра?',img:'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80',opts:['Закрыть учебные заведения','Развивать светское образование и обучать специалистов','Отказаться от флота'],a:1,why:'Верно: Пётр поддерживал развитие инженерного, навигационного и других видов профессионального образования.'},
+{q:'В 1721 году после победы в Северной войне произошло важное государственное изменение. Какое?',img:'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80',opts:['Россия стала республикой','Было восстановлено вече','Россия была провозглашена империей'],a:2,why:'Верно: в 1721 году Сенат преподнёс Петру I титул императора, Россия стала империей.'}
+]},
+{ id:'ww2',title:'Великая Отечественная война',era:'1941–1945 годы',desc:'Оборона страны, ключевые сражения и Победа.',img:'https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=900&q=80',role:'Ты — сотрудник штаба, помогающий координировать гражданскую оборону',date:'Июнь 1941 года',place:'Москва, штабной пункт',goal:'Помогать сохранять связь, поддерживать население и понимать ход войны.',history:'Великая Отечественная война началась 22 июня 1941 года нападением нацистской Германии на СССР. К важнейшим событиям относятся битва за Москву (1941–1942), Сталинградская битва (1942–1943), Курская битва (1943), снятие блокады Ленинграда (январь 1944) и Берлинская операция (1945). 9 мая 1945 года в СССР отмечали Победу. Война принесла огромные человеческие потери и разрушения; память о подвиге фронта и тыла занимает важное место в истории страны.',facts:['22 июня 1941 — начало войны','1941–1942 — битва за Москву','1942–1943 — Сталинградская битва','9 мая 1945 — День Победы'],steps:[
+{q:'Получено сообщение о нападении Германии на СССР. Какое событие обозначает начало Великой Отечественной войны?',img:'https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1000&q=80',opts:['22 июня 1941 года','1 сентября 1939 года','9 мая 1945 года'],a:0,why:'Верно: 22 июня 1941 года Германия напала на СССР.'},
+{q:'В сводке штаба нужно отметить переломное сражение, завершившееся окружением и капитуляцией крупной группировки немецких войск. Что это?',img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',opts:['Бородинское сражение','Сталинградская битва','Полтавская битва'],a:1,why:'Верно: победа в Сталинградской битве стала одним из коренных переломов в ходе войны.'},
+{q:'Какую дату отмечают в России как День Победы в Великой Отечественной войне?',img:'https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1000&q=80',opts:['7 ноября','12 июня','9 мая'],a:2,why:'Верно: 9 мая — День Победы; акт о безоговорочной капитуляции Германии вступил в силу 8 мая по европейскому времени и 9 мая по московскому.'}
+]}
+];
+let current=null,step=0,historyStack=[];
+const grid=document.getElementById('periodGrid');
+grid.innerHTML=periods.map(p=>`<article class="period" onclick="startGame('${p.id}')"><img src="${p.img}" alt=""><div class="period-content"><small>${p.era}</small><h3>${p.title}</h3><p>${p.desc}</p><div class="meta">3 сюжетных решения · историческая справка</div></div></article>`).join('');
+function goHome(){document.getElementById('home').style.display='block';document.getElementById('game').style.display='none';current=null}
+function startGame(id){current=periods.find(p=>p.id===id);step=0;historyStack=[];document.getElementById('home').style.display='none';document.getElementById('game').style.display='block';document.getElementById('gameLabel').textContent=current.title;document.getElementById('ending').style.display='none';document.getElementById('sceneWrap').style.display='none';const intro=document.getElementById('intro');intro.style.display='block';intro.innerHTML=`<div class="kicker">Твоё историческое досье</div><h2>${current.title}</h2><p>${current.desc}</p><div class="intro-grid"><div class="fact"><strong>Кто ты</strong>${current.role}</div><div class="fact"><strong>Дата</strong>${current.date}</div><div class="fact"><strong>Место появления</strong>${current.place}</div><div class="fact"><strong>Твоя цель</strong>${current.goal}</div></div><button class="primary" onclick="begin()">Начать приключение →</button>`;updateProgress()}
+function begin(){document.getElementById('intro').style.display='none';document.getElementById('sceneWrap').style.display='block';renderStep()}
+function updateProgress(){document.getElementById('progressBar').style.width=(step/current.steps.length*100)+'%'}
+function renderStep(){updateProgress();let s=current.steps[step];document.getElementById('sceneWrap').innerHTML=`<div class="scene"><div><div class="kicker">Эпизод ${step+1} из ${current.steps.length}</div><h2>${s.q}</h2><div class="choices">${s.opts.map((o,i)=>`<button class="choice" onclick="choose(${i})"><b>${['А','Б','В'][i]}.</b>${o}</button>`).join('')}</div><div id="feedback" class="feedback"></div></div><img src="${s.img}" alt="Иллюстрация к историческому эпизоду"></div>`}
+function choose(n){let s=current.steps[step],box=document.getElementById('feedback');box.style.display='block';if(n===s.a){box.className='feedback good';box.innerHTML=`<b>Верное решение!</b><br>${s.why}<br><br><button class="primary" onclick="nextStep()">Продолжить →</button>`}else{box.className='feedback bad';box.innerHTML=`<b>Это решение ведёт к исторической ошибке.</b><br>${s.why}<br><br>Вернись к этой развилке и попробуй другой вариант.<br><br><button class="ghost" onclick="renderStep()">Попробовать снова</button>`}}
+function nextStep(){step++;if(step>=current.steps.length)showEnding();else renderStep()}
+function showEnding(){updateProgress();document.getElementById('sceneWrap').style.display='none';let facts=current.facts.map(x=>`<li>${x}</li>`).join('');document.getElementById('ending').style.display='block';document.getElementById('ending').innerHTML=`<div class="ending"><div class="kicker">Миссия выполнена</div><h2>Ты прошёл эпоху: <span class="gold">${current.title}</span></h2><p>Ты успешно преодолел все исторические развилки. Теперь закрепи события и даты.</p><div class="end-history"><h3>Что происходило в этот период</h3><p>${current.history}</p><h3>Ключевые даты для повторения</h3><ul>${facts}</ul></div><button class="primary" onclick="startGame('${current.id}')">Пройти ещё раз</button> <button class="ghost" onclick="goHome()">Выбрать другую эпоху</button></div>`}
+</script>
+</body></html>
